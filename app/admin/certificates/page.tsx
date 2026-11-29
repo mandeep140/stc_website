@@ -125,8 +125,8 @@ export default function AdminCertificatesPage() {
                 teamMembers: formData.isHackathon ? formData.teamMembers : undefined,
                 projectName: formData.isHackathon ? formData.projectName : undefined,
                 eventName: (formData.isHackathon || formData.isEvent) ? formData.eventName : undefined,
-                eventVenue: formData.isHackathon ? formData.eventVenue : undefined,
-                organizedBy: formData.isHackathon ? formData.organizedBy : undefined,
+                eventVenue: (formData.isHackathon || formData.isEvent) ? formData.eventVenue.trim() : undefined,
+                organizedBy: (formData.isHackathon || formData.isEvent) ? formData.organizedBy.trim() : undefined,
                 winnerEmail: formData.isEvent ? formData.winnerEmail : undefined,
             };
 
@@ -503,7 +503,7 @@ export default function AdminCertificatesPage() {
                                                         </span>
                                                     ) : cert.isEvent ? (
                                                         <span className="text-xs font-medium text-slate-600">
-                                                            Online
+                                                            {cert.eventVenue || "—"}
                                                         </span>
                                                     ) : cert.joinedFrom || cert.joinedTo ? (
                                                         <span className="text-xs font-medium text-slate-600">
@@ -858,6 +858,31 @@ export default function AdminCertificatesPage() {
                                         placeholder="e.g. 1st Place, Runner Up"
                                         required={formData.isEvent}
                                     />
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <Label htmlFor="eventVenue">Event Venue</Label>
+                                        <Input
+                                            id="eventVenue"
+                                            value={formData.eventVenue}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                                                setFormData({ ...formData, eventVenue: e.target.value })
+                                            }
+                                            placeholder="e.g. Online, IIT Patna"
+                                        />
+                                    </div>
+                                    <div>
+                                        <Label htmlFor="organizedBy">Organized By</Label>
+                                        <Input
+                                            id="organizedBy"
+                                            value={formData.organizedBy}
+                                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                                                setFormData({ ...formData, organizedBy: e.target.value })
+                                            }
+                                            placeholder="e.g. STC, Coding Club"
+                                        />
+                                    </div>
                                 </div>
                             </>
                         )}

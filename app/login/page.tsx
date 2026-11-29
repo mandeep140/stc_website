@@ -16,15 +16,19 @@ function LoginForm() {
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
     const router = useRouter()
-    const { data: session } = useSession()
+    const { data: session, status } = useSession()
     const searchParams = useSearchParams()
-    const callbackUrl = searchParams?.get("callbackUrl") || "/admin"
+    const rawCallbackUrl = searchParams?.get("callbackUrl") || "/admin"
+    const callbackUrl =
+        rawCallbackUrl.startsWith("/") && !rawCallbackUrl.startsWith("//")
+            ? rawCallbackUrl
+            : "/admin"
 
     useEffect(() => {
-        if (session) {
-            router.push(callbackUrl)
+        if (status === "authenticated" && session) {
+            router.replace(callbackUrl)
         }
-    }, [session, router, callbackUrl])
+    }, [status, session, router, callbackUrl])
 
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -36,17 +40,19 @@ function LoginForm() {
             const result = await signIn("credentials", {
                 email,
                 password,
+                callbackUrl,
                 redirect: false,
             })
 
-            if (result?.error) {
+            if (!result || result.error || !result.ok) {
                 setError("Invalid email or password")
-            } else {
-                router.push(callbackUrl)
+                setLoading(false)
+                return
             }
+
+            window.location.assign(callbackUrl)
         } catch {
             setError("An error occurred. Please try again.")
-        } finally {
             setLoading(false)
         }
     }

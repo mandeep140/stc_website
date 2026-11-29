@@ -16,8 +16,8 @@ const certificateSchema = new Schema({
     }],
     projectName: {type: String},
     eventName: {type: String}, // Used for both hackathon and events
-    organizedBy: {type: String, default: "STC"},
-    eventVenue: {type: String, default: "Phoenix"},
+    organizedBy: {type: String},
+    eventVenue: {type: String},
     isEvent: {type: Boolean, default: false},
     winnerEmail: {type: String},
     createdAt: {type: Date, default: Date.now}

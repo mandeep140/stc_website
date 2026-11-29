@@ -72,6 +72,8 @@ export async function POST(request: NextRequest) {
             ...body,
             teamMembers,
             description: body.description || undefined,
+            eventVenue: typeof body.eventVenue === 'string' ? body.eventVenue.trim() || undefined : undefined,
+            organizedBy: typeof body.organizedBy === 'string' ? body.organizedBy.trim() || undefined : undefined,
             CertificateId: certificateId,
             createdAt: body.createdAt || new Date(),
         });
@@ -144,8 +146,8 @@ export async function PUT(request: NextRequest) {
                 teamMembers: teamMembers || undefined,
                 projectName: body.projectName || undefined,
                 eventName: body.eventName || undefined,
-                eventVenue: body.eventVenue || undefined,
-                organizedBy: body.organizedBy || undefined,
+                eventVenue: typeof body.eventVenue === 'string' ? body.eventVenue.trim() : "",
+                organizedBy: typeof body.organizedBy === 'string' ? body.organizedBy.trim() : "",
                 winnerEmail: body.winnerEmail || undefined,
             },
             { new: true, runValidators: true }
